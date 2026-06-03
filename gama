@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy 1st Monthsary ❤️</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* === GLOBAL STYLES === */
+        :root {
+            --soft-pink: #ffd1dc;
+            --rose-gold: #b76e79;
+            --cream: #fffdd0;
+            --light-red: #ffcccb;
+            --dark-text: #4a3b3d;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, var(--soft-pink), var(--light-red));
+            color: var(--dark-text);
+            overflow: hidden; /* Prevent scrolling for slide effect */
+            height: 100vh;
+            width: 100vw;
+            position: relative;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+            color: var(--rose-gold);
+            margin-bottom: 15px;
+        }
+
+        /* === BACKGROUND ANIMATIONS === */
+        #bg-elements {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .floating-heart {
+            position: absolute;
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 20px;
+            animation: floatUp linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) scale(0.5) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-10vh) scale(1.5) rotate(360deg); opacity: 0; }
+        }
+
+        /* === SECTIONS (SLIDES) === */
+        .section {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+            z-index: 10;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 1s ease-in-out, transform 1s ease-in-out;
+            transform: translateY(20px);
+        }
+
+        .section.active {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+            z-index: 20;
+        }
+
+        /* === GLASSMORPHISM CARDS === */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            border-radius: 20px;
+            padding: 40px 30px;
+            width: 100%;
+            max-width: 500px;
+            box-shadow: 0 8px 32px rgba(183, 110, 121, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .glass-card::before {
+            content: '';
+            position: absolute;
+            top: -50%; left: -50%;
+            width: 200%; height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.4) 0%, transparent 60%);
+            animation: glowRotate 10s linear infinite;
+            z-index: -1;
+        }
+
+        @keyframes glowRotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* === BUTTONS & INPUTS === */
+        input[type="password"] {
+            width: 80%;
+            padding: 12px 20px;
+            margin: 15px 0;
+            border: none;
+            border-radius: 30px;
+            background: rgba(255, 255, 255, 0.7);
+            font-family: 'Poppins', sans-serif;
+            font-size: 16px;
+            text-align: center;
+            outline: none;
+            box-shadow: inset 0 2px 5px rgba(0,0,0,0.05);
+            transition: background 0.3s;
+        }
+
+        input[type="password"]:focus {
+            background: rgba(255, 255, 255, 1);
+        }
+
+        button {
+            background: linear-gradient(135deg, var(--rose-gold), #e88c9a);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 30px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(183, 110, 121, 0.4);
+            transition: transform 0.3s, box-shadow 0.3s;
+            margin-top: 20px;
+        }
+
+        button:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 6px 20px rgba(183, 110, 121, 0.6);
+        }
+
+        .error-msg {
+            color: #d80032;
+            font-size: 14px;
+            font-weight: 500;
+            height: 20px;
+            margin-top: 5px;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        /* === SPECIFIC SECTION STYLING === */
+        /* Page 2: Welcome */
+        .heartbeat {
+            font-size: 60px;
+            animation: pulse 1.5s infinite;
+            margin-bottom: 20px;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+
+        /* Page 3: Love Letter */
+        .letter-container {
+            text-align: left;
+            font-size: 15px;
+            line-height: 1.6;
+            height: 350px;
+            overflow-y: auto; /* Scrollable if text is too long on small devices */
+            padding-right: 10px;
+        }
+        
+        .letter-container::-webkit-scrollbar {
+            width: 5px;
+        }
+        .letter-container::-webkit-scrollbar-thumb {
+            background: var(--rose-gold);
+            border-radius: 10px;
+        }
+
+        #typewriter-text {
+            min-height: 100%;
+        }
+
+        /* Page 5: Music Section */
+        .vinyl-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 25px;
+        }
+
+        .vinyl-record {
+            width: 100px;
+            height: 100px;
+            background: #222;
+            border-radius: 50%;
+            border: 4px solid #444;
+            position: relative;
+            animation: spin 4s linear infinite;
+            animation-play-state: paused;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            margin-right: -20px; /* Overlap effect */
+            z-index: 1;
+        }
+
+        .vinyl-record::after {
+            content: '';
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            width: 30px; height: 30px;
+            background: var(--rose-gold);
+            border-radius: 50%;
+            border: 5px solid #111;
+        }
+
+        @keyframes spin {
+            100% { transform: rotate(360deg); }
+        }
+
+        .spotify-embed {
+            z-index: 2;
+            width: 100%;
+            max-width: 300px;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+        }
+
+        /* Page 6: Final Surprise */
+        .countdown {
+            font-size: 18px;
+            font-weight: 600;
+            background: rgba(255, 255, 255, 0.6);
+            padding: 10px 20px;
+            border-radius: 20px;
+            display: inline-block;
+            margin: 20px 0;
+            color: var(--rose-gold);
+        }
+
+        .final-message {
+            font-size: 16px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .firework {
+            position: absolute;
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            animation: explode 1s ease-out forwards;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        @keyframes explode {
+            0% { transform: scale(1); opacity: 1; }
+            100% { transform: scale(20); opacity: 0; }
+        }
+
+        /* Exploded State styles */
+        #final-text {
+            display: none;
+            font-size: 40px;
+            font-family: 'Playfair Display', serif;
+            color: white;
+            text-shadow: 0 0 20px var(--rose-gold);
+            z-index: 50;
+            animation: fadeInScale 1s forwards;
+        }
+
+        @keyframes fadeInScale {
+            0% { opacity: 0; transform: scale(0.5); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        /* Responsive */
+        @media (max-width: 480px) {
+            h1 { font-size: 24px; }
+            .glass-card { padding: 30px 20px; }
+            .letter-container { font-size: 14px; height: 300px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="bg-elements"></div>
+
+    <section id="page1" class="section active">
+        <div class="glass-card">
+            <div class="heartbeat">💖</div>
+            <h1>Hey Baby...</h1>
+            <p>Enter our special password to unlock your surprise</p>
+            <input type="password" id="passwordInput" placeholder="Enter password (MMDD)">
+            <div class="error-msg" id="errorMsg">Oopsieee! Wrong password, baby ❤️</div>
+            <button onclick="checkPassword()">Unlock My Surprise ❤️</button>
+        </div>
+    </section>
+
+    <section id="page2" class="section">
+        <div class="glass-card">
+            <h1 style="font-size: 32px; margin-bottom: 5px;">Happy Monthsary Baby ❤️</h1>
+            <h2 style="font-size: 22px; font-family: 'Poppins', sans-serif; font-weight: 300; margin-bottom: 30px;">I Love You So Much</h2>
+            <button onclick="goToSection('page2', 'page3')">Open My Message 💌</button>
+        </div>
+    </section>
+
+    <section id="page3" class="section">
+        <div class="glass-card">
+            <h2 style="text-align: center;">For You 💌</h2>
+            <div class="letter-container">
+                <div id="typewriter-text"></div>
+            </div>
+            <button id="btn-page3" style="display: none; width: 100%;" onclick="goToSection('page3', 'page5')">View Our Memories 📸</button>
+        </div>
+    </section>
+
+    <section id="page5" class="section">
+        <div class="glass-card">
+            <h1>Our Song 🎵</h1>
+            <p style="margin-bottom: 25px; font-size: 14px;">Play this while you read the rest ❤️</p>
+            
+            <div class="vinyl-container">
+                <div class="vinyl-record" id="vinyl"></div>
+                <iframe class="spotify-embed" 
+                    src="https://open.spotify.com/embed/track/5c8cIf7xH1U7bQYx90N1Gj?utm_source=generator&theme=0" 
+                    width="100%" height="152" frameBorder="0" allowfullscreen="" 
+                    allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" 
+                    loading="lazy"
+                    onmouseenter="document.getElementById('vinyl').style.animationPlayState = 'running'"
+                    onmouseleave="document.getElementById('vinyl').style.animationPlayState = 'paused'">
+                </iframe>
+            </div>
+            <small style="display:block; margin-bottom:20px; color:#666;">(Hover/Play to spin the record!)</small>
+            <button onclick="goToSection('page5', 'page6')">Next Surprise ✨</button>
+        </div>
+    </section>
+
+    <section id="page6" class="section">
+        <div class="glass-card" id="final-card">
+            <div class="heartbeat" style="font-size: 50px;">💞</div>
+            <h1>Forever Starts With Us ❤️</h1>
+            
+            <div class="final-message">
+                <p>Thank you for being my safe place, my home, my comfort, and my greatest blessing.</p><br>
+                <p>No matter how many challenges come our way, I will continue choosing you every single day.</p><br>
+                <p>You are my favourite person, my pahinga, my happiness, and my forever.</p><br>
+                <p><strong>Happy 1st Monthsary, Baby ❤️</strong></p>
+            </div>
+
+            <div class="countdown">1 Month Down, Forever To Go ❤️</div>
+            
+            <br>
+            <button onclick="triggerFinalExplosion()">I Love You Forever ❤️</button>
+        </div>
+        <div id="final-text">Ikaw Lang Palagi ❤️</div>
+    </section>
+
+    <script>
+        // --- Background Floating Hearts ---
+        function createBackgroundHearts() {
+            const container = document.getElementById('bg-elements');
+            const hearts = ['❤️', '💖', '✨', '🤍', '🌸'];
+            
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.classList.add('floating-heart');
+                heart.innerText = hearts[Math.floor(Math.random() * hearts.length)];
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.animationDuration = (Math.random() * 5 + 5) + 's';
+                heart.style.fontSize = (Math.random() * 15 + 15) + 'px';
+                
+                container.appendChild(heart);
+                
+                setTimeout(() => {
+                    heart.remove();
+                }, 10000);
+            }, 400);
+        }
+        createBackgroundHearts();
+
+        // --- Navigation Logic ---
+        function checkPassword() {
+            const input = document.getElementById('passwordInput').value;
+            const error = document.getElementById('errorMsg');
+            
+            if (input === '0521') {
+                error.style.opacity = '0';
+                goToSection('page1', 'page2');
+            } else {
+                error.style.opacity = '1';
+                setTimeout(() => error.style.opacity = '0', 3000);
+            }
+        }
+
+        function goToSection(currentId, nextId) {
+            document.getElementById(currentId).classList.remove('active');
+            setTimeout(() => {
+                document.getElementById(nextId).classList.add('active');
+                
+                // Trigger typewriter when entering page 3
+                if (nextId === 'page3') {
+                    if (!typewriterTriggered) {
+                        setTimeout(typeWriter, 500);
+                        typewriterTriggered = true;
+                    }
+                }
+            }, 1000); // Wait for fade out
+        }
+
+        // --- Typewriter Effect ---
+        const letterContent = `Hi Baby,
+
+Happy Monthsary po! I know it's been difficult yung relasyon natin. Ang daming nangyari, at halos magkasikatan na tayo because of our problems, but we still managed to fix those and find our way back to each other.
+
+I'm really sorry for everything, baby. Hindi naging madali para sa ating dalawa, but andito pa rin tayo, still choosing to come back to each other.
+
+Mahal na mahal po kita. Kahit ano pa man ang mangyari, ikaw pa rin ang uuwian ko, ikaw pa rin ang tahanan at pahinga ko.
+
+Thank you for loving me endlessly, baby. Thank you for accepting me for who I am, especially my attitude ☹️. I love you po sobra. Ikaw lang po lagi, at ikaw lang ang pipiliin ko araw-araw.
+
+Happy motmot poooo! Take care, okieee? No no pabaya sa sarili, okiee? I love youuuuu ❤️`;
+
+        let i = 0;
+        let typewriterTriggered = false;
+        
+        function typeWriter() {
+            const container = document.getElementById("typewriter-text");
+            if (i < letterContent.length) {
+                // Handle line breaks
+                if (letterContent.charAt(i) === '\n') {
+                    container.innerHTML += '<br>';
+                } else {
+                    container.innerHTML += letterContent.charAt(i);
+                }
+                
+                // Auto-scroll to bottom as it types
+                const letterBox = document.querySelector('.letter-container');
+                letterBox.scrollTop = letterBox.scrollHeight;
+
+                i++;
+                setTimeout(typeWriter, 40); // Typing speed
+            } else {
+                // Show button after typing finishes
+                setTimeout(() => {
+                    document.getElementById('btn-page3').style.display = 'block';
+                    document.getElementById('btn-page3').style.animation = 'fadeInScale 1s forwards';
+                }, 500);
+            }
+        }
+
+        // --- Final Explosion Effect ---
+        function triggerFinalExplosion() {
+            const card = document.getElementById('final-card');
+            const finalText = document.getElementById('final-text');
+            const bgContainer = document.getElementById('bg-elements');
+
+            // Hide the card
+            card.style.opacity = '0';
+            setTimeout(() => card.style.display = 'none', 1000);
+
+            // Show final text
+            setTimeout(() => {
+                finalText.style.display = 'block';
+            }, 500);
+
+            // Explode Hearts
+            for (let j = 0; j < 100; j++) {
+                setTimeout(() => {
+                    const spark = document.createElement('div');
+                    spark.innerText = ['❤️', '💖', '💥', '✨'][Math.floor(Math.random() * 4)];
+                    spark.style.position = 'absolute';
+                    spark.style.left = '50%';
+                    spark.style.top = '50%';
+                    spark.style.fontSize = (Math.random() * 30 + 10) + 'px';
+                    spark.style.pointerEvents = 'none';
+                    spark.style.zIndex = '100';
+                    
+                    // Random explosion directions
+                    const angle = Math.random() * Math.PI * 2;
+                    const velocity = 50 + Math.random() * 150;
+                    const tx = Math.cos(angle) * velocity + 'vw';
+                    const ty = Math.sin(angle) * velocity + 'vh';
+
+                    spark.animate([
+                        { transform: `translate(-50%, -50%) scale(0)`, opacity: 1 },
+                        { transform: `translate(calc(-50% + ${tx}), calc(-50% + ${ty})) scale(1.5) rotate(${Math.random()*360}deg)`, opacity: 0 }
+                    ], {
+                        duration: 1500 + Math.random() * 1000,
+                        easing: 'cubic-bezier(0.25, 1, 0.5, 1)'
+                    });
+
+                    document.body.appendChild(spark);
+                    
+                    setTimeout(() => spark.remove(), 2500);
+                }, j * 15);
+            }
+            
+            // Change background to a deeper romantic color
+            document.body.style.transition = 'background 2s ease';
+            document.body.style.background = 'radial-gradient(circle, #b76e79, #4a3b3d)';
+        }
+    </script>
+</body>
+</html>
